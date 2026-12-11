@@ -1,0 +1,25 @@
+AMC benchmark - saved 20261210_1729 UTC
+======================================================================
+RUN_NAME = "amc_2018b"
+DATASETS = ['2018']
+RUN = {"2016": [], "2018": ["msdse_100k_aa"]}
+PROTOCOL = {"2016": {"batch": 128, "epochs": 100, "patience": 15, "lr": 0.001, "wd": 0.01, "lr_patience": 5, "seeds": [2026, 891, 2685, 7620, 8387]}, "2018": {"batch": 512, "epochs": 60, "patience": 10, "lr": 0.001, "wd": 0.01, "lr_patience": 5, "seeds": [2026, 891, 2685]}}
+
+--- results.csv ---
+        dataset         model  seed  params  epochs  best_epoch          stop  train_min  train_frames  test_frames  test_acc  test_macro_f1      ece    brier      nll  acc_low_lt0  acc_high_lt0  acc_low_le0  acc_high_le0
+RadioML2018.01A msdse_100k_aa  2026   98314      34          24 early_stopped  52.798499        239616        79872  0.596154       0.608177 0.011769 0.437783 1.202259     0.165007      0.865621     0.198035      0.888108
+RadioML2018.01A msdse_100k_aa   891   98314      46          36 early_stopped  69.730360        239616        79872  0.599634       0.601179 0.021683 0.434270 1.199611     0.163151      0.872437     0.196703      0.895117
+RadioML2018.01A msdse_100k_aa  2685   98314      43          33 early_stopped  65.320830        239616        79872  0.592022       0.593129 0.019929 0.442996 1.222965     0.158301      0.863098     0.191199      0.885959
+
+--- complexity.csv ---
+        dataset         model  params    flops       macs  latency_ms_b1  throughput_fps_b512
+RadioML2018.01A msdse_100k_aa   98314 33687289 16843644.5       5.699762          8063.872675
+
+--- mean over seeds ---
+                               seeds  OA (%)  OA sd  macro-F1 (%)     ECE
+dataset         model                                                    
+RadioML2018.01A msdse_100k_aa      3   59.59   0.38         60.08  0.0178
+
+runs/2018/msdse_100k_aa/seed2026/state.json: status=done epochs=34 best_epoch=24
+runs/2018/msdse_100k_aa/seed2685/state.json: status=done epochs=43 best_epoch=33
+runs/2018/msdse_100k_aa/seed891/state.json: status=done epochs=46 best_epoch=36

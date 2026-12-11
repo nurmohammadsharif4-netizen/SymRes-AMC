@@ -1,0 +1,2 @@
+dataset,model,params,flops,macs,latency_ms_b1,throughput_fps_b512,gpu
+RadioML2018.01A,msdse_100k_aa,98314,33687289,16843644.5,5.768232500486192,8038.730250658774,"[PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU'), PhysicalDevice(name='/physical_device:GPU:1', device_type='GPU')]"

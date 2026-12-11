@@ -1,0 +1,21 @@
+AMC benchmark - saved 20261211_1338 UTC
+======================================================================
+RUN_NAME = "amc_full2018"
+DATASETS = ['2018']
+RUN = {"2016": [], "2018": ["msdse_100k_aa"]}
+PROTOCOL = {"2016": {"batch": 128, "epochs": 100, "patience": 15, "lr": 0.001, "wd": 0.01, "lr_patience": 5, "seeds": [2026, 891, 2685, 7620, 8387]}, "2018": {"batch": 512, "epochs": 60, "patience": 10, "lr": 0.001, "wd": 0.01, "lr_patience": 5, "seeds": [2026]}}
+
+--- results.csv ---
+        dataset         model  seed  params  epochs  best_epoch          stop  train_min  train_frames  test_frames  test_acc  test_macro_f1      ece    brier      nll  acc_low_lt0  acc_high_lt0  acc_low_le0  acc_high_le0
+RadioML2018.01A msdse_100k_aa  2026   98314      55          45 early_stopped 521.157496       1533792       511056   0.63113       0.635371 0.006728 0.394681 1.108624     0.179487      0.913407     0.215289      0.936081
+
+--- complexity.csv ---
+        dataset         model  params    flops       macs  latency_ms_b1  throughput_fps_b512
+RadioML2018.01A msdse_100k_aa   98314 33687289 16843644.5       5.768233          8038.730251
+
+--- mean over seeds ---
+                               seeds  OA (%)  OA sd  macro-F1 (%)     ECE
+dataset         model                                                    
+RadioML2018.01A msdse_100k_aa      1   63.11    NaN         63.54  0.0067
+
+runs/2018/msdse_100k_aa/seed2026/state.json: status=done epochs=55 best_epoch=45

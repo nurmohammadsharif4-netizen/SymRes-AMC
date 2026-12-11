@@ -1,0 +1,280 @@
+AMC benchmark - saved 2026-11-30 10:29
+======================================================================
+
+PRIMARY = "msdse_100k"
+RUN_NAME = "amc_final"
+SPLIT_SEED = 2026
+PROTOCOL = {"2016": {"batch": 128, "epochs": 100, "patience": 15, "lr": 0.001, "wd": 0.01, "lr_patience": 5, "seeds": [2026, 891, 2685, 7620, 8387]}, "2018": {"batch": 512, "epochs": 60, "patience": 10, "lr": 0.001, "wd": 0.01, "lr_patience": 5, "seeds": [2026, 891, 2685]}}
+RUN = {"2016": ["msdse_100k", "msdse_moe", "moeformer", "abrnet", "resnet_oshea", "msdse_100k_nodil", "msdse_100k_nose", "msdse_100k_gap", "ms_res_se_old"], "2018": ["msdse_100k", "msdse_moe", "moeformer", "abrnet"]}
+DATASETS = ["2018"]
+SUBSET_2018_PER_GROUP = 640
+CLIPNORM = null
+
+
+######## amc_final ########
+
+--- results.csv ---
+        dataset            model  seed  params  epochs  best_epoch          stop  train_min  train_frames  test_frames  test_acc  test_macro_f1      ece    brier      nll  acc_low_lt0  acc_high_lt0  acc_low_le0  acc_high_le0
+RadioML2016.10a       msdse_100k  2026   96637      32          17 early_stopped   9.984001        132000        44000  0.627000       0.649219 0.012035 0.445379 1.040183     0.334818      0.919182     0.384752      0.923081
+RadioML2016.10a        msdse_moe  2026  188222      29          14 early_stopped  11.154878        132000        44000  0.627250       0.650491 0.014037 0.443923 1.035933     0.331500      0.923000     0.383099      0.925657
+RadioML2016.10a        moeformer  2026  188496      47          32 early_stopped  19.969573        132000        44000  0.629705       0.655812 0.024957 0.440223 1.030978     0.335273      0.924136     0.386570      0.926869
+RadioML2016.10a           abrnet  2026  288432      33          18 early_stopped  10.131547        132000        44000  0.615000       0.639332 0.018726 0.459447 1.069472     0.320545      0.909455     0.371529      0.912576
+RadioML2016.10a     resnet_oshea  2026  106123      31          16 early_stopped   6.043410        132000        44000  0.562023       0.573911 0.040370 0.503218 1.138924     0.296500      0.827545     0.340785      0.832424
+RadioML2016.10a msdse_100k_nodil  2026   96637      39          24 early_stopped   8.231019        132000        44000  0.623864       0.647160 0.016291 0.448045 1.046623     0.328364      0.919364     0.379339      0.922727
+RadioML2016.10a  msdse_100k_nose  2026   95125      41          26 early_stopped  11.115092        132000        44000  0.619432       0.643618 0.018157 0.452630 1.057362     0.322591      0.916273     0.373884      0.919545
+RadioML2016.10a   msdse_100k_gap  2026   90621      30          15 early_stopped   9.009543        132000        44000  0.617773       0.638909 0.017821 0.455868 1.056303     0.326818      0.908727     0.376860      0.912222
+RadioML2016.10a    ms_res_se_old  2026   97143      43          28 early_stopped   6.929678        132000        44000  0.615614       0.636452 0.005119 0.459283 1.057673     0.331773      0.899455     0.380702      0.902727
+RadioML2016.10a       msdse_100k   891   96637      38          23 early_stopped  11.044030        132000        44000  0.627136       0.649559 0.018841 0.443133 1.042059     0.330773      0.923500     0.382025      0.926717
+RadioML2016.10a        msdse_moe   891  188222      29          14 early_stopped  10.696064        132000        44000  0.624068       0.652190 0.014446 0.445369 1.041196     0.322818      0.925318     0.375248      0.928182
+RadioML2016.10a        moeformer   891  188496      43          28 early_stopped  17.496160        132000        44000  0.631864       0.657511 0.024020 0.438167 1.028162     0.336909      0.926818     0.388471      0.929343
+RadioML2016.10a           abrnet   891  288432      34          19 early_stopped   9.393307        132000        44000  0.610091       0.637556 0.016354 0.463851 1.077561     0.318500      0.901682     0.369504      0.904141
+RadioML2016.10a     resnet_oshea   891  106123      40          25 early_stopped   7.542717        132000        44000  0.583136       0.597283 0.059606 0.501563 1.154073     0.306409      0.859864     0.351818      0.865859
+RadioML2016.10a msdse_100k_nodil   891   96637      36          21 early_stopped   7.723115        132000        44000  0.625864       0.654922 0.009992 0.446081 1.040572     0.329864      0.921864     0.381364      0.924697
+RadioML2016.10a  msdse_100k_nose   891   95125      40          25 early_stopped  10.818421        132000        44000  0.624795       0.649120 0.018249 0.446192 1.049035     0.325409      0.924182     0.377645      0.926869
+RadioML2016.10a   msdse_100k_gap   891   90621      36          21 early_stopped  10.508246        132000        44000  0.621955       0.647748 0.014006 0.449893 1.049175     0.326909      0.917000     0.377769      0.920404
+RadioML2016.10a    ms_res_se_old   891   97143      47          32 early_stopped   7.437573        132000        44000  0.613841       0.644102 0.026146 0.458209 1.060865     0.320636      0.907045     0.371529      0.910000
+RadioML2016.10a       msdse_100k  2685   96637      37          22 early_stopped  10.785364        132000        44000  0.624727       0.646652 0.010739 0.446960 1.044859     0.330909      0.918545     0.382025      0.921364
+RadioML2016.10a        msdse_moe  2685  188222      33          18 early_stopped  12.022708        132000        44000  0.627932       0.653194 0.025890 0.444881 1.047985     0.329636      0.926227     0.381446      0.929192
+RadioML2016.10a        moeformer  2685  188496      41          26 early_stopped  16.701975        132000        44000  0.626432       0.645138 0.010679 0.443698 1.037843     0.334682      0.918182     0.385702      0.920657
+RadioML2016.10a           abrnet  2685  288432      33          18 early_stopped   9.145360        132000        44000  0.615250       0.632133 0.007400 0.459638 1.068027     0.327136      0.903364     0.377273      0.906111
+RadioML2016.10a     resnet_oshea  2685  106123      37          22 early_stopped   6.819455        132000        44000  0.574136       0.584287 0.039750 0.502277 1.151657     0.308864      0.839409     0.353595      0.843687
+RadioML2016.10a msdse_100k_nodil  2685   96637      40          25 early_stopped   8.381421        132000        44000  0.624023       0.646259 0.012505 0.448680 1.048383     0.329864      0.918182     0.381116      0.920909
+RadioML2016.10a  msdse_100k_nose  2685   95125      35          20 early_stopped   9.588799        132000        44000  0.622932       0.649990 0.021509 0.449374 1.052683     0.323727      0.922136     0.374876      0.926111
+RadioML2016.10a   msdse_100k_gap  2685   90621      33          18 early_stopped   9.608964        132000        44000  0.616886       0.643006 0.014801 0.455257 1.058803     0.320045      0.913727     0.370455      0.918081
+RadioML2016.10a    ms_res_se_old  2685   97143      48          33 early_stopped   7.609680        132000        44000  0.615932       0.637151 0.014036 0.459192 1.064397     0.325136      0.906727     0.375992      0.909192
+RadioML2016.10a       msdse_100k  7620   96637      37          22 early_stopped  10.730570        132000        44000  0.626455       0.652758 0.022748 0.445675 1.043964     0.330545      0.922364     0.381736      0.925556
+RadioML2016.10a        msdse_moe  7620  188222      31          16 early_stopped  11.286019        132000        44000  0.626636       0.653337 0.024120 0.444838 1.043704     0.327545      0.925727     0.379380      0.928838
+RadioML2016.10a        moeformer  7620  188496      43          28 early_stopped  17.483711        132000        44000  0.627227       0.651975 0.014739 0.442485 1.036502     0.333727      0.920727     0.385455      0.922727
+RadioML2016.10a           abrnet  7620  288432      33          18 early_stopped   9.131426        132000        44000  0.614409       0.636184 0.022717 0.461211 1.074113     0.323909      0.904909     0.374339      0.907828
+RadioML2016.10a     resnet_oshea  7620  106123      34          19 early_stopped   6.237851        132000        44000  0.555250       0.564888 0.023744 0.505481 1.141739     0.290091      0.820409     0.333884      0.825808
+RadioML2016.10a msdse_100k_nodil  7620   96637      37          22 early_stopped   7.869196        132000        44000  0.623136       0.650471 0.012850 0.449490 1.048662     0.329318      0.916955     0.379669      0.920707
+RadioML2016.10a  msdse_100k_nose  7620   95125      42          27 early_stopped  11.560660        132000        44000  0.624523       0.645113 0.015834 0.447615 1.057832     0.328864      0.920182     0.380289      0.923030
+RadioML2016.10a   msdse_100k_gap  7620   90621      36          21 early_stopped  10.477506        132000        44000  0.619795       0.645908 0.021402 0.451193 1.056876     0.328955      0.910636     0.378760      0.914394
+RadioML2016.10a    ms_res_se_old  7620   97143      43          28 early_stopped   7.033399        132000        44000  0.615864       0.634378 0.008003 0.458527 1.061166     0.328409      0.903318     0.377397      0.907323
+RadioML2016.10a       msdse_100k  8387   96637      37          22 early_stopped  10.801605        132000        44000  0.626727       0.652886 0.019909 0.444232 1.045052     0.333591      0.919864     0.384793      0.922424
+RadioML2016.10a        msdse_moe  8387  188222      29          14 early_stopped  10.629949        132000        44000  0.626045       0.649283 0.009104 0.443762 1.041055     0.330455      0.921636     0.381612      0.924798
+RadioML2016.10a        moeformer  8387  188496      41          26 early_stopped  16.695787        132000        44000  0.623068       0.651281 0.015609 0.444342 1.039074     0.329136      0.917000     0.381653      0.918131
+RadioML2016.10a           abrnet  8387  288432      29          14 early_stopped   8.073619        132000        44000  0.610909       0.637641 0.007210 0.461393 1.066198     0.325545      0.896273     0.375165      0.899040
+RadioML2016.10a     resnet_oshea  8387  106123      32          17 early_stopped   5.935426        132000        44000  0.565341       0.580058 0.058057 0.506561 1.147504     0.284773      0.845909     0.332603      0.849798
+RadioML2016.10a msdse_100k_nodil  8387   96637      43          28 early_stopped   9.046498        132000        44000  0.624364       0.645538 0.016326 0.445363 1.044971     0.329818      0.918909     0.381322      0.921414
+RadioML2016.10a  msdse_100k_nose  8387   95125      35          20 early_stopped   9.598600        132000        44000  0.621114       0.644283 0.019886 0.448747 1.050168     0.323682      0.918545     0.374298      0.922778
+RadioML2016.10a   msdse_100k_gap  8387   90621      35          20 early_stopped  10.196987        132000        44000  0.624909       0.648159 0.023342 0.449739 1.052675     0.330227      0.919591     0.380868      0.923182
+RadioML2016.10a    ms_res_se_old  8387   97143      42          27 early_stopped   6.702095        132000        44000  0.614614       0.633096 0.004706 0.460960 1.063856     0.327773      0.901455     0.378058      0.903737
+RadioML2018.01A       msdse_100k  2026   98314      32          22 early_stopped  48.451723        239616        79872  0.590082       0.593224 0.016236 0.445011 1.224764     0.159115      0.859436     0.192442      0.881684
+RadioML2018.01A        msdse_moe  2026  218552      28          18 early_stopped  61.620685        239616        79872  0.596292       0.598171 0.021417 0.438227 1.212286     0.161458      0.868062     0.194336      0.891059
+RadioML2018.01A        moeformer  2026  217413      37          27 early_stopped 136.377075        239616        79872  0.590670       0.590607 0.029960 0.445317 1.222566     0.161784      0.858724     0.193714      0.881771
+RadioML2018.01A       msdse_100k   891   98314      35          25 early_stopped  52.045258        239616        79872  0.594213       0.606802 0.010718 0.438804 1.211671     0.158789      0.866353     0.191525      0.889518
+RadioML2018.01A        msdse_moe   891  218552      28          18 early_stopped  61.194732        239616        79872  0.601162       0.610361 0.012365 0.429822 1.189148     0.159635      0.877116     0.193211      0.900326
+RadioML2018.01A        moeformer   891  217413      41          31 early_stopped 150.004868        239616        79872  0.584848       0.582192 0.032597 0.453809 1.249176     0.162630      0.848735     0.194809      0.870877
+RadioML2018.01A       msdse_100k  2685   98314      44          34 early_stopped  65.193199        239616        79872  0.591083       0.592421 0.023012 0.445361 1.227008     0.159538      0.860799     0.192560      0.883333
+RadioML2018.01A        msdse_moe  2685  218552      26          16 early_stopped  56.441027        239616        79872  0.589130       0.605031 0.015362 0.447848 1.229678     0.155534      0.860128     0.187944      0.883333
+RadioML2018.01A        moeformer  2685  217413      43          33 early_stopped 155.006537        239616        79872  0.591622       0.585633 0.035281 0.447786 1.233948     0.167383      0.856771     0.200965      0.878103
+RadioML2018.01A           abrnet  2026  289344      42          32 early_stopped 123.318624        239616        79872  0.598044       0.605974 0.015835 0.435864 1.210047     0.160124      0.871745     0.193981      0.894358
+RadioML2018.01A           abrnet   891  289344      44          34 early_stopped 128.543908        239616        79872  0.597331       0.616582 0.017034 0.435784 1.211709     0.157552      0.872192     0.190548      0.895638
+RadioML2018.01A           abrnet  2685  289344      55          45 early_stopped 171.464872        239616        79872  0.597281       0.612785 0.023582 0.435882 1.222221     0.153320      0.874756     0.186583      0.898459
+
+--- complexity.csv ---
+        dataset            model  params     flops        macs  latency_ms_b1  throughput_fps_b512                                                                                                                                  gpu
+RadioML2016.10a       msdse_100k   96637  10931627   5465813.5       5.163086         28454.126119 [PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU'), PhysicalDevice(name='/physical_device:GPU:1', device_type='GPU')]
+RadioML2016.10a        msdse_moe  188222  22306560  11153280.0       5.111567         20270.756655 [PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU'), PhysicalDevice(name='/physical_device:GPU:1', device_type='GPU')]
+RadioML2016.10a        moeformer  188496  25763484  12881742.0       4.899096         12409.654654 [PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU'), PhysicalDevice(name='/physical_device:GPU:1', device_type='GPU')]
+RadioML2016.10a           abrnet  288432  41854745  20927372.5       3.309049         25427.453875 [PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU'), PhysicalDevice(name='/physical_device:GPU:1', device_type='GPU')]
+RadioML2016.10a     resnet_oshea  106123   6580290   3290145.0       3.435260         75799.562506 [PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU'), PhysicalDevice(name='/physical_device:GPU:1', device_type='GPU')]
+RadioML2016.10a msdse_100k_nodil   96637  10931627   5465813.5       4.791962         32199.612239 [PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU'), PhysicalDevice(name='/physical_device:GPU:1', device_type='GPU')]
+RadioML2016.10a  msdse_100k_nose   95125  10906381   5453190.5       4.542533         31873.353818 [PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU'), PhysicalDevice(name='/physical_device:GPU:1', device_type='GPU')]
+RadioML2016.10a   msdse_100k_gap   90621  10910524   5455262.0       5.024248         29527.026119 [PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU'), PhysicalDevice(name='/physical_device:GPU:1', device_type='GPU')]
+RadioML2016.10a    ms_res_se_old   97143  20686830  10343415.0       1.951968         47519.909914 [PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU'), PhysicalDevice(name='/physical_device:GPU:1', device_type='GPU')]
+RadioML2018.01A       msdse_100k   98314  33477369  16738684.5       5.208814          8815.592320 [PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU'), PhysicalDevice(name='/physical_device:GPU:1', device_type='GPU')]
+RadioML2018.01A        msdse_moe  218552  78997421  39498710.5       5.332412          5123.947417 [PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU'), PhysicalDevice(name='/physical_device:GPU:1', device_type='GPU')]
+RadioML2018.01A        moeformer  217413  90120786  45060393.0       6.357356          1780.644076 [PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU'), PhysicalDevice(name='/physical_device:GPU:1', device_type='GPU')]
+RadioML2018.01A           abrnet  289344 329567700 164783850.0       3.511802          3733.376934                                                                   [PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU')]
+
+--- tables/summary_pretty.csv ---
+        dataset            model  seeds  params (K)       OA (%) macro-F1 (%) low/high <0|>=0 (%) low/high <=0|>0 (%)    ECE        macs  latency_ms_b1
+RadioML2016.10a        moeformer      5       188.5 62.77 ± 0.33 65.23 ± 0.48       33.39 / 92.14       38.56 / 92.35 0.0180  12881742.0       4.899096
+RadioML2016.10a       msdse_100k      5        96.6 62.64 ± 0.10 65.02 ± 0.26       33.21 / 92.07       38.31 / 92.38 0.0169   5465813.5       5.163086
+RadioML2016.10a        msdse_moe      5       188.2 62.64 ± 0.15 65.17 ± 0.18       32.84 / 92.44       38.02 / 92.73 0.0175  11153280.0       5.111567
+RadioML2016.10a msdse_100k_nodil      5        96.6 62.42 ± 0.10 64.89 ± 0.39       32.94 / 91.91       38.06 / 92.21 0.0136   5465813.5       4.791962
+RadioML2016.10a  msdse_100k_nose      5        95.1 62.26 ± 0.23 64.64 ± 0.29       32.49 / 92.03       37.62 / 92.37 0.0187   5453190.5       4.542533
+RadioML2016.10a   msdse_100k_gap      5        90.6 62.03 ± 0.33 64.47 ± 0.38       32.66 / 91.39       37.69 / 91.77 0.0183   5455262.0       5.024248
+RadioML2016.10a    ms_res_se_old      5        97.1 61.52 ± 0.09 63.70 ± 0.43       32.67 / 90.36       37.67 / 90.66 0.0116  10343415.0       1.951968
+RadioML2016.10a           abrnet      5       288.4 61.31 ± 0.24 63.66 ± 0.27       32.31 / 90.31       37.36 / 90.59 0.0145  20927372.5       3.309049
+RadioML2016.10a     resnet_oshea      5       106.1 56.80 ± 1.09 58.01 ± 1.21       29.73 / 83.86       34.25 / 84.35 0.0443   3290145.0       3.435260
+RadioML2018.01A           abrnet      3       289.3 59.76 ± 0.04 61.18 ± 0.54       15.70 / 87.29       19.04 / 89.62 0.0188 164783850.0       3.511802
+RadioML2018.01A        msdse_moe      3       218.6 59.55 ± 0.61 60.45 ± 0.61       15.89 / 86.84       19.18 / 89.16 0.0164  39498710.5       5.332412
+RadioML2018.01A       msdse_100k      3        98.3 59.18 ± 0.22 59.75 ± 0.81       15.91 / 86.22       19.22 / 88.48 0.0167  16738684.5       5.208814
+RadioML2018.01A        moeformer      3       217.4 58.90 ± 0.37 58.61 ± 0.42       16.39 / 85.47       19.65 / 87.69 0.0326  45060393.0       6.357356
+
+--- tables/paired_tests.csv ---
+        dataset        metric    primary            other  n_seeds  mean_diff_pp  ci95_pp  primary_wins  p_ttest   p_holm  significant_0.05
+RadioML2016.10a      test_acc msdse_100k           abrnet        5      1.327727 0.383934             5 0.000658 0.003946              True
+RadioML2016.10a      test_acc msdse_100k        moeformer        5     -0.125000 0.386418             1 0.419889 0.839778             False
+RadioML2016.10a      test_acc msdse_100k    ms_res_se_old        5      1.123636 0.209678             5 0.000119 0.000951              True
+RadioML2016.10a      test_acc msdse_100k   msdse_100k_gap        5      0.614545 0.352783             5 0.008421 0.042106              True
+RadioML2016.10a      test_acc msdse_100k msdse_100k_nodil        5      0.215909 0.142138             5 0.013505 0.054021             False
+RadioML2016.10a      test_acc msdse_100k  msdse_100k_nose        5      0.385000 0.323269             5 0.029748 0.089245             False
+RadioML2016.10a      test_acc msdse_100k        msdse_moe        5      0.002273 0.279310             2 0.983058 0.983058             False
+RadioML2016.10a      test_acc msdse_100k     resnet_oshea        5      5.843182 1.366496             5 0.000288 0.002018              True
+RadioML2016.10a test_macro_f1 msdse_100k           abrnet        5      1.364571 0.332711             5 0.000339 0.002504              True
+RadioML2016.10a test_macro_f1 msdse_100k        moeformer        5     -0.212879 0.587419             3 0.371258 1.000000             False
+RadioML2016.10a test_macro_f1 msdse_100k    ms_res_se_old        5      1.317903 0.745213             5 0.007986 0.047915              True
+RadioML2016.10a test_macro_f1 msdse_100k   msdse_100k_gap        5      0.546879 0.405213             5 0.019997 0.099986             False
+RadioML2016.10a test_macro_f1 msdse_100k msdse_100k_nodil        5      0.134490 0.566785             4 0.546010 1.000000             False
+RadioML2016.10a test_macro_f1 msdse_100k  msdse_100k_nose        5      0.379001 0.631162             4 0.170801 0.683206             False
+RadioML2016.10a test_macro_f1 msdse_100k        msdse_moe        5     -0.148423 0.454704             1 0.416044 1.000000             False
+RadioML2016.10a test_macro_f1 msdse_100k     resnet_oshea        5      7.012954 1.674975             5 0.000313 0.002504              True
+RadioML2018.01A      test_acc msdse_100k           abrnet        3     -0.575921 0.609153             0 0.055451 0.166354             False
+RadioML2018.01A      test_acc msdse_100k        moeformer        3      0.274606 1.423960             1 0.493949 0.641102             False
+RadioML2018.01A      test_acc msdse_100k        msdse_moe        3     -0.373514 1.227167             1 0.320551 0.641102             False
+RadioML2018.01A test_macro_f1 msdse_100k           abrnet        3     -1.429762 1.356143             0 0.045319 0.135957             False
+RadioML2018.01A test_macro_f1 msdse_100k        moeformer        3      1.133871 2.901801             3 0.234736 0.259068             False
+RadioML2018.01A test_macro_f1 msdse_100k        msdse_moe        3     -0.703854 1.210929             0 0.129534 0.259068             False
+
+--- size_config.json ---
+{
+  "2016": {
+    "targets": {
+      "100k": 97143,
+      "moe": 188496,
+      "abr": 287428
+    },
+    "100k": {
+      "multiplier": 0.49423828124999997,
+      "widths": [
+        16,
+        24,
+        32,
+        40,
+        47
+      ],
+      "params": 96637
+    },
+    "moe": {
+      "multiplier": 0.7122558593749999,
+      "widths": [
+        23,
+        34,
+        46,
+        57,
+        68
+      ],
+      "params": 188222
+    },
+    "abr": {
+      "multiplier": 0.8935546874999999,
+      "widths": [
+        29,
+        43,
+        57,
+        71,
+        86
+      ],
+      "params": 288313
+    },
+    "abr_width": {
+      "width": 116,
+      "params": 288432
+    }
+  },
+  "2018": {
+    "targets": {
+      "100k": 98820,
+      "moe": 217413,
+      "abr": 287428
+    },
+    "100k": {
+      "multiplier": 0.49423828124999997,
+      "widths": [
+        16,
+        24,
+        32,
+        40,
+        47
+      ],
+      "params": 98314
+    },
+    "moe": {
+      "multiplier": 0.767333984375,
+      "widths": [
+        25,
+        37,
+        49,
+        61,
+        74
+      ],
+      "params": 218552
+    },
+    "abr": {
+      "multiplier": 0.88896484375,
+      "widths": [
+        28,
+        43,
+        57,
+        71,
+        85
+      ],
+      "params": 286647
+    },
+    "abr_width": {
+      "width": 115,
+      "params": 289344
+    }
+  }
+}
+runs/2016/abrnet/seed2026/state.json: status=done epochs=33 best_epoch(val_loss)=18 best_val_acc=0.6136
+runs/2016/abrnet/seed2685/state.json: status=done epochs=33 best_epoch(val_loss)=18 best_val_acc=0.6147
+runs/2016/abrnet/seed7620/state.json: status=done epochs=33 best_epoch(val_loss)=18 best_val_acc=0.6137
+runs/2016/abrnet/seed8387/state.json: status=done epochs=29 best_epoch(val_loss)=14 best_val_acc=0.6175
+runs/2016/abrnet/seed891/state.json: status=done epochs=34 best_epoch(val_loss)=19 best_val_acc=0.6147
+runs/2016/moeformer/seed2026/state.json: status=done epochs=47 best_epoch(val_loss)=32 best_val_acc=0.6298
+runs/2016/moeformer/seed2685/state.json: status=done epochs=41 best_epoch(val_loss)=26 best_val_acc=0.6281
+runs/2016/moeformer/seed7620/state.json: status=done epochs=43 best_epoch(val_loss)=28 best_val_acc=0.6297
+runs/2016/moeformer/seed8387/state.json: status=done epochs=41 best_epoch(val_loss)=26 best_val_acc=0.6310
+runs/2016/moeformer/seed891/state.json: status=done epochs=43 best_epoch(val_loss)=28 best_val_acc=0.6307
+runs/2016/ms_res_se_old/seed2026/state.json: status=done epochs=43 best_epoch(val_loss)=28 best_val_acc=0.6161
+runs/2016/ms_res_se_old/seed2685/state.json: status=done epochs=48 best_epoch(val_loss)=33 best_val_acc=0.6161
+runs/2016/ms_res_se_old/seed7620/state.json: status=done epochs=43 best_epoch(val_loss)=28 best_val_acc=0.6164
+runs/2016/ms_res_se_old/seed8387/state.json: status=done epochs=42 best_epoch(val_loss)=27 best_val_acc=0.6170
+runs/2016/ms_res_se_old/seed891/state.json: status=done epochs=47 best_epoch(val_loss)=32 best_val_acc=0.6157
+runs/2016/msdse_100k/seed2026/state.json: status=done epochs=32 best_epoch(val_loss)=17 best_val_acc=0.6270
+runs/2016/msdse_100k/seed2685/state.json: status=done epochs=37 best_epoch(val_loss)=22 best_val_acc=0.6254
+runs/2016/msdse_100k/seed7620/state.json: status=done epochs=37 best_epoch(val_loss)=22 best_val_acc=0.6257
+runs/2016/msdse_100k/seed8387/state.json: status=done epochs=37 best_epoch(val_loss)=22 best_val_acc=0.6255
+runs/2016/msdse_100k/seed891/state.json: status=done epochs=38 best_epoch(val_loss)=23 best_val_acc=0.6268
+runs/2016/msdse_100k_gap/seed2026/state.json: status=done epochs=30 best_epoch(val_loss)=15 best_val_acc=0.6226
+runs/2016/msdse_100k_gap/seed2685/state.json: status=done epochs=33 best_epoch(val_loss)=18 best_val_acc=0.6239
+runs/2016/msdse_100k_gap/seed7620/state.json: status=done epochs=36 best_epoch(val_loss)=21 best_val_acc=0.6226
+runs/2016/msdse_100k_gap/seed8387/state.json: status=done epochs=35 best_epoch(val_loss)=20 best_val_acc=0.6247
+runs/2016/msdse_100k_gap/seed891/state.json: status=done epochs=36 best_epoch(val_loss)=21 best_val_acc=0.6244
+runs/2016/msdse_100k_nodil/seed2026/state.json: status=done epochs=39 best_epoch(val_loss)=24 best_val_acc=0.6239
+runs/2016/msdse_100k_nodil/seed2685/state.json: status=done epochs=40 best_epoch(val_loss)=25 best_val_acc=0.6247
+runs/2016/msdse_100k_nodil/seed7620/state.json: status=done epochs=37 best_epoch(val_loss)=22 best_val_acc=0.6228
+runs/2016/msdse_100k_nodil/seed8387/state.json: status=done epochs=43 best_epoch(val_loss)=28 best_val_acc=0.6239
+runs/2016/msdse_100k_nodil/seed891/state.json: status=done epochs=36 best_epoch(val_loss)=21 best_val_acc=0.6247
+runs/2016/msdse_100k_nose/seed2026/state.json: status=done epochs=41 best_epoch(val_loss)=26 best_val_acc=0.6203
+runs/2016/msdse_100k_nose/seed2685/state.json: status=done epochs=35 best_epoch(val_loss)=20 best_val_acc=0.6237
+runs/2016/msdse_100k_nose/seed7620/state.json: status=done epochs=42 best_epoch(val_loss)=27 best_val_acc=0.6254
+runs/2016/msdse_100k_nose/seed8387/state.json: status=done epochs=35 best_epoch(val_loss)=20 best_val_acc=0.6270
+runs/2016/msdse_100k_nose/seed891/state.json: status=done epochs=40 best_epoch(val_loss)=25 best_val_acc=0.6249
+runs/2016/msdse_moe/seed2026/state.json: status=done epochs=29 best_epoch(val_loss)=14 best_val_acc=0.6260
+runs/2016/msdse_moe/seed2685/state.json: status=done epochs=33 best_epoch(val_loss)=18 best_val_acc=0.6277
+runs/2016/msdse_moe/seed7620/state.json: status=done epochs=31 best_epoch(val_loss)=16 best_val_acc=0.6263
+runs/2016/msdse_moe/seed8387/state.json: status=done epochs=29 best_epoch(val_loss)=14 best_val_acc=0.6264
+runs/2016/msdse_moe/seed891/state.json: status=done epochs=29 best_epoch(val_loss)=14 best_val_acc=0.6259
+runs/2016/resnet_oshea/seed2026/state.json: status=done epochs=31 best_epoch(val_loss)=16 best_val_acc=0.5813
+runs/2016/resnet_oshea/seed2685/state.json: status=done epochs=37 best_epoch(val_loss)=22 best_val_acc=0.5791
+runs/2016/resnet_oshea/seed7620/state.json: status=done epochs=34 best_epoch(val_loss)=19 best_val_acc=0.5868
+runs/2016/resnet_oshea/seed8387/state.json: status=done epochs=32 best_epoch(val_loss)=17 best_val_acc=0.5841
+runs/2016/resnet_oshea/seed891/state.json: status=done epochs=40 best_epoch(val_loss)=25 best_val_acc=0.5913
+runs/2018/abrnet/seed2026/state.json: status=done epochs=42 best_epoch(val_loss)=32 best_val_acc=0.5989
+runs/2018/abrnet/seed2685/state.json: status=done epochs=55 best_epoch(val_loss)=45 best_val_acc=0.5978
+runs/2018/abrnet/seed891/state.json: status=done epochs=44 best_epoch(val_loss)=34 best_val_acc=0.6021
+runs/2018/moeformer/seed2026/state.json: status=done epochs=37 best_epoch(val_loss)=27 best_val_acc=0.5950
+runs/2018/moeformer/seed2685/state.json: status=done epochs=43 best_epoch(val_loss)=33 best_val_acc=0.5961
+runs/2018/moeformer/seed891/state.json: status=done epochs=41 best_epoch(val_loss)=31 best_val_acc=0.5882
+runs/2018/msdse_100k/seed2026/state.json: status=done epochs=32 best_epoch(val_loss)=22 best_val_acc=0.5962
+runs/2018/msdse_100k/seed2685/state.json: status=done epochs=44 best_epoch(val_loss)=34 best_val_acc=0.5923
+runs/2018/msdse_100k/seed891/state.json: status=done epochs=35 best_epoch(val_loss)=25 best_val_acc=0.5982
+runs/2018/msdse_moe/seed2026/state.json: status=done epochs=28 best_epoch(val_loss)=18 best_val_acc=0.6010
+runs/2018/msdse_moe/seed2685/state.json: status=done epochs=26 best_epoch(val_loss)=16 best_val_acc=0.5987
+runs/2018/msdse_moe/seed891/state.json: status=done epochs=28 best_epoch(val_loss)=18 best_val_acc=0.6041
