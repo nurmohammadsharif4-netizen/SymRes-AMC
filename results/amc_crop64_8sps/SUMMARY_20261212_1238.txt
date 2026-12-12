@@ -1,0 +1,49 @@
+AMC benchmark - saved 20261212_1238 UTC
+======================================================================
+RUN_NAME = "amc_crop64"
+DATASETS = ['2016c64']
+RUN = {"2016c64": ["msdse_100k_p8", "msdse_100k_p16", "msdse_100k_p32", "msdse_100k_p64"]}
+PROTOCOL = {"2016": {"batch": 128, "epochs": 100, "patience": 15, "lr": 0.001, "wd": 0.01, "lr_patience": 5, "seeds": [2026, 891, 2685, 7620, 8387]}, "2018": {"batch": 512, "epochs": 60, "patience": 10, "lr": 0.001, "wd": 0.01, "lr_patience": 5, "seeds": [2026, 891, 2685]}, "2016c64": {"batch": 128, "epochs": 100, "patience": 15, "lr": 0.001, "wd": 0.01, "lr_patience": 5, "seeds": [2026, 891, 2685]}}
+
+--- results.csv ---
+               dataset          model  seed  params  epochs  best_epoch          stop  train_min  train_frames  test_frames  test_acc  test_macro_f1      ece    brier      nll  acc_low_lt0  acc_high_lt0  acc_low_le0  acc_high_le0
+RadioML2016.10a-crop64  msdse_100k_p8  2026   96637      24           9 early_stopped   5.457121        132000        44000  0.540341       0.555858 0.015614 0.537371 1.223049     0.266273      0.814409     0.308595      0.823586
+RadioML2016.10a-crop64 msdse_100k_p16  2026   96637      30          15 early_stopped   6.244505        132000        44000  0.554955       0.573057 0.014889 0.522232 1.198043     0.274273      0.835636     0.318099      0.844444
+RadioML2016.10a-crop64 msdse_100k_p32  2026   96637      37          22 early_stopped   8.362094        132000        44000  0.573932       0.593078 0.025052 0.506001 1.179955     0.276455      0.871409     0.324876      0.878333
+RadioML2016.10a-crop64 msdse_100k_p64  2026   96637      42          27 early_stopped  12.078284        132000        44000  0.586455       0.611259 0.018687 0.490767 1.152924     0.282955      0.889955     0.333678      0.895404
+RadioML2016.10a-crop64  msdse_100k_p8   891   96637      31          16 early_stopped   6.225834        132000        44000  0.544182       0.561163 0.013503 0.532552 1.217929     0.268636      0.819727     0.311983      0.827980
+RadioML2016.10a-crop64 msdse_100k_p16   891   96637      27          12 early_stopped   5.573696        132000        44000  0.548364       0.552025 0.008739 0.526609 1.204431     0.277455      0.819273     0.320661      0.826667
+RadioML2016.10a-crop64 msdse_100k_p32   891   96637      34          19 early_stopped   7.448992        132000        44000  0.576136       0.595564 0.024403 0.504352 1.175545     0.277955      0.874318     0.326694      0.881010
+RadioML2016.10a-crop64 msdse_100k_p64   891   96637      40          25 early_stopped  11.244416        132000        44000  0.577364       0.599254 0.011857 0.499019 1.165461     0.282273      0.872455     0.330579      0.878990
+RadioML2016.10a-crop64  msdse_100k_p8  2685   96637      25          10 early_stopped   5.118457        132000        44000  0.544068       0.555872 0.008367 0.534281 1.218265     0.272818      0.815318     0.316818      0.821818
+RadioML2016.10a-crop64 msdse_100k_p16  2685   96637      29          14 early_stopped   6.135872        132000        44000  0.550455       0.548939 0.016996 0.525727 1.203734     0.278636      0.822273     0.322769      0.828737
+RadioML2016.10a-crop64 msdse_100k_p32  2685   96637      35          20 early_stopped   7.670698        132000        44000  0.565273       0.593667 0.014644 0.514645 1.187094     0.273636      0.856909     0.321033      0.863788
+RadioML2016.10a-crop64 msdse_100k_p64  2685   96637      35          20 early_stopped   9.976753        132000        44000  0.575136       0.603485 0.012756 0.502305 1.167300     0.277636      0.872636     0.326074      0.879545
+
+--- complexity.csv ---
+               dataset          model  params    flops      macs  latency_ms_b1  throughput_fps_b512
+RadioML2016.10a-crop64  msdse_100k_p8   96637  2385267 1192633.5       5.116500         67228.851304
+RadioML2016.10a-crop64 msdse_100k_p16   96637  3267963 1633981.5       5.143137         54519.018049
+RadioML2016.10a-crop64 msdse_100k_p32   96637  5483659 2741829.5       5.017344         47735.322109
+RadioML2016.10a-crop64 msdse_100k_p64   96637 10394027 5197013.5       5.000418         30621.468383
+
+--- mean over seeds ---
+                                       seeds  OA (%)  OA sd  macro-F1 (%)     ECE
+dataset                model                                                     
+RadioML2016.10a-crop64 msdse_100k_p16      3   55.13   0.34         55.80  0.0135
+                       msdse_100k_p32      3   57.18   0.57         59.41  0.0214
+                       msdse_100k_p64      3   57.97   0.60         60.47  0.0144
+                       msdse_100k_p8       3   54.29   0.22         55.76  0.0125
+
+runs/2016c64/msdse_100k_p16/seed2026/state.json: status=done epochs=30 best_epoch=15
+runs/2016c64/msdse_100k_p16/seed2685/state.json: status=done epochs=29 best_epoch=14
+runs/2016c64/msdse_100k_p16/seed891/state.json: status=done epochs=27 best_epoch=12
+runs/2016c64/msdse_100k_p32/seed2026/state.json: status=done epochs=37 best_epoch=22
+runs/2016c64/msdse_100k_p32/seed2685/state.json: status=done epochs=35 best_epoch=20
+runs/2016c64/msdse_100k_p32/seed891/state.json: status=done epochs=34 best_epoch=19
+runs/2016c64/msdse_100k_p64/seed2026/state.json: status=done epochs=42 best_epoch=27
+runs/2016c64/msdse_100k_p64/seed2685/state.json: status=done epochs=35 best_epoch=20
+runs/2016c64/msdse_100k_p64/seed891/state.json: status=done epochs=40 best_epoch=25
+runs/2016c64/msdse_100k_p8/seed2026/state.json: status=done epochs=24 best_epoch=9
+runs/2016c64/msdse_100k_p8/seed2685/state.json: status=done epochs=25 best_epoch=10
+runs/2016c64/msdse_100k_p8/seed891/state.json: status=done epochs=31 best_epoch=16

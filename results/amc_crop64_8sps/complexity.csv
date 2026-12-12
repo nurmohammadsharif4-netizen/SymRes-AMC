@@ -1,0 +1,5 @@
+dataset,model,params,flops,macs,latency_ms_b1,throughput_fps_b512,gpu
+RadioML2016.10a-crop64,msdse_100k_p8,96637,2385267,1192633.5,5.116499999985535,67228.85130353076,"[PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU'), PhysicalDevice(name='/physical_device:GPU:1', device_type='GPU')]"
+RadioML2016.10a-crop64,msdse_100k_p16,96637,3267963,1633981.5,5.143137499999284,54519.01804893037,"[PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU'), PhysicalDevice(name='/physical_device:GPU:1', device_type='GPU')]"
+RadioML2016.10a-crop64,msdse_100k_p32,96637,5483659,2741829.5,5.017344499947285,47735.32210864557,"[PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU'), PhysicalDevice(name='/physical_device:GPU:1', device_type='GPU')]"
+RadioML2016.10a-crop64,msdse_100k_p64,96637,10394027,5197013.5,5.000417999781348,30621.46838254266,"[PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU'), PhysicalDevice(name='/physical_device:GPU:1', device_type='GPU')]"

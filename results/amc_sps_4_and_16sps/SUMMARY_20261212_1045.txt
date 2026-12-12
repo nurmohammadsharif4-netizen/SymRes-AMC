@@ -1,0 +1,89 @@
+AMC benchmark - saved 20261212_1045 UTC
+======================================================================
+RUN_NAME = "amc_sps"
+DATASETS = ['2016s4', '2016s16c']
+RUN = {"2016s4": ["msdse_100k_p8", "msdse_100k_p16", "msdse_100k_p32", "msdse_100k_p64"], "2016s16c": ["msdse_100k_p8", "msdse_100k_p16", "msdse_100k_p32", "msdse_100k_p64", "msdse_100k_p128"]}
+PROTOCOL = {"2016": {"batch": 128, "epochs": 100, "patience": 15, "lr": 0.001, "wd": 0.01, "lr_patience": 5, "seeds": [2026, 891, 2685, 7620, 8387]}, "2018": {"batch": 512, "epochs": 60, "patience": 10, "lr": 0.001, "wd": 0.01, "lr_patience": 5, "seeds": [2026, 891, 2685]}, "2016s4": {"batch": 128, "epochs": 100, "patience": 15, "lr": 0.001, "wd": 0.01, "lr_patience": 5, "seeds": [2026, 891, 2685]}, "2016s16c": {"batch": 128, "epochs": 100, "patience": 15, "lr": 0.001, "wd": 0.01, "lr_patience": 5, "seeds": [2026, 891, 2685]}}
+
+--- results.csv ---
+                      dataset           model  seed  params  epochs  best_epoch          stop  train_min  train_frames  test_frames  test_acc  test_macro_f1      ece    brier      nll  acc_low_lt0  acc_high_lt0  acc_low_le0  acc_high_le0
+         RadioML2016.10a-4sps   msdse_100k_p8  2026   96637      24           9 early_stopped   5.456634        132000        44000  0.572614       0.591735 0.017223 0.500419 1.125989     0.312045      0.833182     0.356157      0.837172
+         RadioML2016.10a-4sps  msdse_100k_p16  2026   96637      25          10 early_stopped   5.349324        132000        44000  0.577205       0.592917 0.015911 0.495689 1.115821     0.314818      0.839591     0.358967      0.843939
+         RadioML2016.10a-4sps  msdse_100k_p32  2026   96637      32          17 early_stopped   7.207877        132000        44000  0.605841       0.627885 0.023157 0.471768 1.086454     0.320364      0.891318     0.369091      0.895202
+         RadioML2016.10a-4sps  msdse_100k_p64  2026   96637      39          24 early_stopped  11.122700        132000        44000  0.623977       0.650918 0.020484 0.446103 1.047566     0.325636      0.922318     0.377314      0.925455
+         RadioML2016.10a-4sps   msdse_100k_p8   891   96637      27          12 early_stopped   5.417822        132000        44000  0.572250       0.579582 0.007335 0.500348 1.124377     0.312682      0.831818     0.356777      0.835606
+         RadioML2016.10a-4sps  msdse_100k_p16   891   96637      27          12 early_stopped   5.521379        132000        44000  0.580273       0.598007 0.010471 0.492387 1.108957     0.312864      0.847682     0.358223      0.851667
+         RadioML2016.10a-4sps  msdse_100k_p32   891   96637      33          18 early_stopped   7.162669        132000        44000  0.604023       0.629049 0.021375 0.473082 1.089998     0.319727      0.888318     0.368140      0.892323
+         RadioML2016.10a-4sps  msdse_100k_p64   891   96637      38          23 early_stopped  10.560020        132000        44000  0.626250       0.653299 0.025662 0.444690 1.043279     0.326182      0.926318     0.377975      0.929697
+         RadioML2016.10a-4sps   msdse_100k_p8  2685   96637      23           8 early_stopped   4.718144        132000        44000  0.574273       0.583787 0.010963 0.499600 1.124689     0.312273      0.836273     0.357107      0.839697
+         RadioML2016.10a-4sps  msdse_100k_p16  2685   96637      26          11 early_stopped   5.370620        132000        44000  0.577455       0.592807 0.031968 0.495257 1.113310     0.305455      0.849455     0.352438      0.852475
+         RadioML2016.10a-4sps  msdse_100k_p32  2685   96637      38          23 early_stopped   8.228664        132000        44000  0.612295       0.643575 0.021309 0.460343 1.073588     0.317727      0.906864     0.369091      0.909545
+         RadioML2016.10a-4sps  msdse_100k_p64  2685   96637      32          17 early_stopped   9.229764        132000        44000  0.622614       0.647671 0.006675 0.448445 1.046547     0.328864      0.916364     0.378926      0.920455
+RadioML2016.10a-16sps-crop128   msdse_100k_p8  2026   96637      27          12 early_stopped   6.524529        132000        44000  0.547023       0.565979 0.015427 0.530350 1.211558     0.270955      0.823091     0.316818      0.828384
+RadioML2016.10a-16sps-crop128  msdse_100k_p16  2026   96637      25          10 early_stopped   6.036760        132000        44000  0.549614       0.561477 0.014542 0.526295 1.199637     0.273273      0.825955     0.317107      0.833788
+RadioML2016.10a-16sps-crop128  msdse_100k_p32  2026   96637      33          18 early_stopped   8.224084        132000        44000  0.569114       0.599647 0.024421 0.507435 1.176691     0.268455      0.869773     0.317727      0.876364
+RadioML2016.10a-16sps-crop128  msdse_100k_p64  2026   96637      39          24 early_stopped  11.184765        132000        44000  0.579295       0.602339 0.016641 0.500393 1.170573     0.278000      0.880591     0.326529      0.888232
+RadioML2016.10a-16sps-crop128 msdse_100k_p128  2026   96637      42          27 early_stopped  18.212840        132000        44000  0.578977       0.601262 0.016362 0.499528 1.163534     0.277455      0.880500     0.326653      0.887374
+RadioML2016.10a-16sps-crop128   msdse_100k_p8   891   96637      27          12 early_stopped   6.350180        132000        44000  0.550636       0.560414 0.017192 0.525210 1.199566     0.275318      0.825955     0.320041      0.832475
+RadioML2016.10a-16sps-crop128  msdse_100k_p16   891   96637      29          14 early_stopped   6.880915        132000        44000  0.551568       0.568757 0.013333 0.523389 1.198978     0.270682      0.832455     0.316116      0.839343
+RadioML2016.10a-16sps-crop128  msdse_100k_p32   891   96637      33          18 early_stopped   8.158286        132000        44000  0.571795       0.591296 0.025816 0.507110 1.172788     0.278409      0.865182     0.326818      0.871212
+RadioML2016.10a-16sps-crop128  msdse_100k_p64   891   96637      35          20 early_stopped  10.094210        132000        44000  0.576886       0.597354 0.015356 0.502180 1.165357     0.282909      0.870864     0.330579      0.877929
+RadioML2016.10a-16sps-crop128 msdse_100k_p128   891   96637      46          31 early_stopped  19.410386        132000        44000  0.575818       0.597670 0.011610 0.502437 1.168342     0.279909      0.871727     0.327562      0.879242
+RadioML2016.10a-16sps-crop128   msdse_100k_p8  2685   96637      24           9 early_stopped   5.816154        132000        44000  0.550000       0.561657 0.013756 0.527947 1.204943     0.274727      0.825273     0.319504      0.831717
+RadioML2016.10a-16sps-crop128  msdse_100k_p16  2685   96637      28          13 early_stopped   6.885147        132000        44000  0.552773       0.554913 0.019882 0.523230 1.199738     0.281273      0.824273     0.324793      0.831414
+RadioML2016.10a-16sps-crop128  msdse_100k_p32  2685   96637      35          20 early_stopped   8.634915        132000        44000  0.572091       0.595425 0.019318 0.507793 1.182732     0.276273      0.867909     0.323512      0.875909
+RadioML2016.10a-16sps-crop128  msdse_100k_p64  2685   96637      35          20 early_stopped  10.138360        132000        44000  0.581864       0.609786 0.014636 0.495068 1.154183     0.278955      0.884773     0.328140      0.891970
+RadioML2016.10a-16sps-crop128 msdse_100k_p128  2685   96637      44          29 early_stopped  18.680081        132000        44000  0.575364       0.596737 0.020056 0.501797 1.166504     0.277773      0.872955     0.325041      0.881313
+
+--- complexity.csv ---
+                      dataset           model  params    flops       macs  latency_ms_b1  throughput_fps_b512
+         RadioML2016.10a-4sps   msdse_100k_p8   96637  2385267  1192633.5       5.193228         71133.761286
+         RadioML2016.10a-4sps  msdse_100k_p16   96637  3267963  1633981.5       5.276246         53243.770102
+         RadioML2016.10a-4sps  msdse_100k_p32   96637  5483659  2741829.5       5.178820         44034.179674
+         RadioML2016.10a-4sps  msdse_100k_p64   96637 10394027  5197013.5       5.270724         30001.334708
+RadioML2016.10a-16sps-crop128   msdse_100k_p8   96637  4215475  2107737.5       5.410952         47869.589625
+RadioML2016.10a-16sps-crop128  msdse_100k_p16   96637  4734843  2367421.5       5.384992         45221.893986
+RadioML2016.10a-16sps-crop128  msdse_100k_p32   96637  6500235  3250117.5       5.279496         41572.588724
+RadioML2016.10a-16sps-crop128  msdse_100k_p64   96637 10931627  5465813.5       5.216143         29661.038060
+RadioML2016.10a-16sps-crop128 msdse_100k_p128   96637 20752363 10376181.5       5.216058         19443.505973
+
+--- mean over seeds ---
+                                               seeds  OA (%)  OA sd  macro-F1 (%)     ECE
+dataset                       model                                                      
+RadioML2016.10a-16sps-crop128 msdse_100k_p128      3   57.67   0.20         59.86  0.0160
+                              msdse_100k_p16       3   55.13   0.16         56.17  0.0159
+                              msdse_100k_p32       3   57.10   0.16         59.55  0.0232
+                              msdse_100k_p64       3   57.93   0.25         60.32  0.0155
+                              msdse_100k_p8        3   54.92   0.19         56.27  0.0155
+RadioML2016.10a-4sps          msdse_100k_p16       3   57.83   0.17         59.46  0.0194
+                              msdse_100k_p32       3   60.74   0.43         63.35  0.0219
+                              msdse_100k_p64       3   62.43   0.18         65.06  0.0176
+                              msdse_100k_p8        3   57.30   0.11         58.50  0.0118
+
+runs/2016s16c/msdse_100k_p128/seed2026/state.json: status=done epochs=42 best_epoch=27
+runs/2016s16c/msdse_100k_p128/seed2685/state.json: status=done epochs=44 best_epoch=29
+runs/2016s16c/msdse_100k_p128/seed891/state.json: status=done epochs=46 best_epoch=31
+runs/2016s16c/msdse_100k_p16/seed2026/state.json: status=done epochs=25 best_epoch=10
+runs/2016s16c/msdse_100k_p16/seed2685/state.json: status=done epochs=28 best_epoch=13
+runs/2016s16c/msdse_100k_p16/seed891/state.json: status=done epochs=29 best_epoch=14
+runs/2016s16c/msdse_100k_p32/seed2026/state.json: status=done epochs=33 best_epoch=18
+runs/2016s16c/msdse_100k_p32/seed2685/state.json: status=done epochs=35 best_epoch=20
+runs/2016s16c/msdse_100k_p32/seed891/state.json: status=done epochs=33 best_epoch=18
+runs/2016s16c/msdse_100k_p64/seed2026/state.json: status=done epochs=39 best_epoch=24
+runs/2016s16c/msdse_100k_p64/seed2685/state.json: status=done epochs=35 best_epoch=20
+runs/2016s16c/msdse_100k_p64/seed891/state.json: status=done epochs=35 best_epoch=20
+runs/2016s16c/msdse_100k_p8/seed2026/state.json: status=done epochs=27 best_epoch=12
+runs/2016s16c/msdse_100k_p8/seed2685/state.json: status=done epochs=24 best_epoch=9
+runs/2016s16c/msdse_100k_p8/seed891/state.json: status=done epochs=27 best_epoch=12
+runs/2016s4/msdse_100k_p16/seed2026/state.json: status=done epochs=25 best_epoch=10
+runs/2016s4/msdse_100k_p16/seed2685/state.json: status=done epochs=26 best_epoch=11
+runs/2016s4/msdse_100k_p16/seed891/state.json: status=done epochs=27 best_epoch=12
+runs/2016s4/msdse_100k_p32/seed2026/state.json: status=done epochs=32 best_epoch=17
+runs/2016s4/msdse_100k_p32/seed2685/state.json: status=done epochs=38 best_epoch=23
+runs/2016s4/msdse_100k_p32/seed891/state.json: status=done epochs=33 best_epoch=18
+runs/2016s4/msdse_100k_p64/seed2026/state.json: status=done epochs=39 best_epoch=24
+runs/2016s4/msdse_100k_p64/seed2685/state.json: status=done epochs=32 best_epoch=17
+runs/2016s4/msdse_100k_p64/seed891/state.json: status=done epochs=38 best_epoch=23
+runs/2016s4/msdse_100k_p8/seed2026/state.json: status=done epochs=24 best_epoch=9
+runs/2016s4/msdse_100k_p8/seed2685/state.json: status=done epochs=23 best_epoch=8
+runs/2016s4/msdse_100k_p8/seed891/state.json: status=done epochs=27 best_epoch=12
