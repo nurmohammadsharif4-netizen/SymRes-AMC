@@ -46,3 +46,10 @@ Each folder in `results/` holds the files written by one run: `results.csv` (one
 ## License
 
 MIT (see `LICENSE`).
+
+## Sampling-rate experiments (Table VI of the paper)
+- notebooks/4_kaggle_sps_generalization.ipynb -> results/amc_sps_4_and_16sps/
+  RadioML2016.10a resampled to 4 samples per symbol (64 samples) and 16 samples per symbol (central 128 samples).
+- notebooks/5_kaggle_crop64.ipynb -> results/amc_crop64_8sps/
+  Original 8 samples per symbol, central 64 samples (no resampling).
+SymRes-AMC-S stops pooling at 8, 16, 32, 64 (or 128) steps, seeds 2026, 891, 2685.
