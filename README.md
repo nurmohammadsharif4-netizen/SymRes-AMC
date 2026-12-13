@@ -53,3 +53,8 @@ MIT (see `LICENSE`).
 - notebooks/5_kaggle_crop64.ipynb -> results/amc_crop64_8sps/
   Original 8 samples per symbol, central 64 samples (no resampling).
 SymRes-AMC-S stops pooling at 8, 16, 32, 64 (or 128) steps, seeds 2026, 891, 2685.
+
+
+## RadioML2018 final-length sweep (Section V-D, "Long frames")
+- notebooks/6_kaggle_2018_length_sweep.ipynb -> results/amc_2018_length_sweep/
+  SymRes-AMC-S on the 400K subset, final lengths 32, 128, 256, 512 steps, seeds 2026, 891, 2685.
