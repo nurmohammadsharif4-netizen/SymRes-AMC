@@ -1,0 +1,1 @@
+The TensorFlow profiler does not count LSTM layers, so the MCLDNN MACs in complexity.csv (17.9M and 145.7M) are too low. The paper adds the LSTM part by hand: 48.6M on RadioML2016.10a and 398.4M on RadioML2018.01A.

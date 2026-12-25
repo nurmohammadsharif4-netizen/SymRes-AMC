@@ -1,0 +1,37 @@
+AMC benchmark - saved 20261225_0627 UTC
+======================================================================
+RUN_NAME = "amc_mcldnn"
+DATASETS = ['2018']
+RUN = {"2018": ["mcldnn"]}
+PROTOCOL = {"2016": {"batch": 128, "epochs": 100, "patience": 15, "lr": 0.001, "wd": 0.01, "lr_patience": 5, "seeds": [2026, 891, 2685, 7620, 8387]}, "2018": {"batch": 512, "epochs": 60, "patience": 10, "lr": 0.001, "wd": 0.01, "lr_patience": 5, "seeds": [2026, 891, 2685]}}
+
+--- results.csv ---
+        dataset  model  seed  params  epochs  best_epoch          stop  train_min  train_frames  test_frames  test_acc  test_macro_f1      ece    brier      nll  acc_low_lt0  acc_high_lt0  acc_low_le0  acc_high_le0
+RadioML2016.10a mcldnn  2026  405175      32          17 early_stopped  18.294289        132000        44000  0.614932       0.642317 0.015657 0.457149 1.066880     0.314591      0.915273     0.365868      0.919343
+RadioML2016.10a mcldnn   891  405175      32          17 early_stopped  18.177795        132000        44000  0.605750       0.626008 0.016944 0.459741 1.070111     0.316045      0.895455     0.365620      0.899242
+RadioML2016.10a mcldnn  2685  405175      34          19 early_stopped  19.310581        132000        44000  0.614614       0.642188 0.019477 0.457390 1.070820     0.318091      0.911136     0.368802      0.915051
+RadioML2016.10a mcldnn  7620  405175      34          19 early_stopped  19.141398        132000        44000  0.620295       0.646506 0.015227 0.450568 1.060029     0.319636      0.920955     0.371157      0.924798
+RadioML2016.10a mcldnn  8387  405175      33          18 early_stopped  18.620747        132000        44000  0.613545       0.636857 0.014958 0.457308 1.064739     0.325864      0.901227     0.375950      0.903939
+RadioML2018.01A mcldnn  2026  406852      60          60    max_epochs 342.661706        239616        79872  0.596204       0.596314 0.021321 0.435832 1.218547     0.149023      0.875692     0.182351      0.899696
+RadioML2018.01A mcldnn   891  406852      55          45 early_stopped 319.202084        239616        79872  0.591196       0.595027 0.009325 0.441146 1.223134     0.150651      0.866536     0.183653      0.890061
+RadioML2018.01A mcldnn  2685  406852      55          45 early_stopped   5.961825        239616        79872  0.603566       0.607683 0.018206 0.427232 1.198974     0.152246      0.885640     0.186642      0.909310
+
+--- complexity.csv ---
+        dataset  model  params     flops        macs  latency_ms_b1  throughput_fps_b512
+RadioML2016.10a mcldnn  405175  35773874  17886937.0       4.417941         18208.179241
+RadioML2018.01A mcldnn  406852 291316480 145658240.0      22.495797          2295.133522
+
+--- mean over seeds ---
+                        seeds  OA (%)  OA sd  macro-F1 (%)     ECE
+dataset         model                                             
+RadioML2016.10a mcldnn      5   61.38   0.52         63.88  0.0165
+RadioML2018.01A mcldnn      3   59.70   0.62         59.97  0.0163
+
+runs/2016/mcldnn/seed2026/state.json: status=done epochs=32 best_epoch=17
+runs/2016/mcldnn/seed2685/state.json: status=done epochs=34 best_epoch=19
+runs/2016/mcldnn/seed7620/state.json: status=done epochs=34 best_epoch=19
+runs/2016/mcldnn/seed8387/state.json: status=done epochs=33 best_epoch=18
+runs/2016/mcldnn/seed891/state.json: status=done epochs=32 best_epoch=17
+runs/2018/mcldnn/seed2026/state.json: status=done epochs=60 best_epoch=60
+runs/2018/mcldnn/seed2685/state.json: status=done epochs=55 best_epoch=45
+runs/2018/mcldnn/seed891/state.json: status=done epochs=55 best_epoch=45
