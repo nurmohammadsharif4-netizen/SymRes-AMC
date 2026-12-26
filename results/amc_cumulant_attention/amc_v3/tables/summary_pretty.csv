@@ -1,0 +1,2 @@
+dataset,model,seeds,params (K),OA (%),macro-F1 (%),low/high <0|>=0 (%),low/high <=0|>0 (%),ECE,macs,latency_ms_b1
+RadioML2016.10a,msdse_100k_cumexh,3,97.5,62.17 ± 0.03,64.56 ± 0.50,32.96 / 91.38,37.96 / 91.77,0.0121,5534781.0,6.8980764999651
